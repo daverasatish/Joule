@@ -1,0 +1,30 @@
+parameters:
+  - name: partner
+    optional: false
+  - name: partner_number
+    optional: false
+
+action_groups:
+  - condition: 'partner_number != null'
+    actions:
+      - type: api-request
+        method: GET
+        system_alias: S4HANA_PUB_SSO
+        path: /sap/opu/odata/sap/MD_BUSINESSPARTNER_SRV/C_BusinessPartner(BusinessPartner='<? partner_number ?>',DraftUUID=guid'00000000-0000-0000-0000-000000000000',IsActiveEntity=true)?$format=json
+        result_variable: res
+        
+  - condition: 'res.status_code != 200'
+    actions:
+      - type: message
+        message:
+          type: text
+          content: "{ Unable to find Business partner <? partner_number?> from joule function! }"
+   - condition: 'res.status_code == 200'
+     actions:
+       - type: message
+         message:
+           type: text
+           content: "{ Business partner <? partner_number ?> is found from joule function! }"
+
+result:
+  partner: "<? partner_number ?>" 
