@@ -1,0 +1,11 @@
+description: This scenario displays basic details of Business Partner Master Data. Master data number can have special characters also example. @187402, 973928376!, 830174&184. whenever the special character present in BP number, always consider it.
+
+slots:
+  - name: partner
+    description: This will define if passed master data is a Business partner/partner/BP then return partner. Convert to lower case.
+  - name: partner_number
+    description: Master data number is Alphanumeric field with max length 10. eg. 3571, TESTAB01, TOCUSTOMER, ABC, abc. It can have special characters and can be in small letters too. Convert to capital.
+
+target:
+  type: function
+  name: generaldata
